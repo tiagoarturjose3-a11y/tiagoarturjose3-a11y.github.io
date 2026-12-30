@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "AppKota Music",
+  "short_name": "AppKota",
+  "description": "Descobre, explora e ouve música no AppKota Music.",
+  "lang": "pt-AO",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/icons/appkota-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
