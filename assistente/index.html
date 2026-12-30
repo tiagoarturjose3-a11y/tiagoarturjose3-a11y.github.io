@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="AppKota AI — o teu assistente virtual pessoal.">
+<title>AppKota AI — Assistente pessoal</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="app">
+  <header class="topbar"><div class="brand"><span class="brand-mark">✦</span><div><b>AppKota <em>AI</em></b><small>ASSISTENTE PESSOAL</small></div></div><button id="settingsBtn" class="icon-btn" aria-label="Definições">⚙</button></header>
+  <main>
+    <section class="welcome"><div class="orb"><span>✦</span><i></i></div><p class="eyebrow">O TEU ASSISTENTE INTELIGENTE</p><h1>Olá! Como posso <span>ajudar?</span></h1><p class="sub">Fala comigo ou escreve uma mensagem. Estou aqui para te ajudar.</p><div class="status" id="status"><i></i> Pronto para conversar</div></section>
+    <section class="chat" id="chat" aria-live="polite"><div class="message assistant"><div class="avatar">✦</div><div class="bubble"><b>AppKota AI</b><p>Olá! Sou o teu assistente. Posso ajudar com tarefas, lembretes, pesquisas e muito mais. Experimenta dizer: “Que horas são?”</p></div></div></section>
+    <div class="suggestions"><button class="suggestion" data-prompt="Que horas são?">🕒 Que horas são?</button><button class="suggestion" data-prompt="Abre o AppKota Music">🎵 Abrir AppKota Music</button><button class="suggestion" data-prompt="Ajuda-me a organizar o meu dia">📅 Organizar o meu dia</button></div>
+    <section class="composer"><button id="micBtn" class="mic" aria-label="Falar com AppKota AI"><span>🎙</span></button><div class="input-wrap"><textarea id="messageInput" rows="1" placeholder="Escreve ou toca no microfone..." aria-label="A tua mensagem"></textarea><button id="sendBtn" class="send" aria-label="Enviar mensagem">➤</button></div></section>
+    <p class="privacy-note">O microfone só é usado quando tocas no botão. Não fico a ouvir em segundo plano.</p>
+  </main>
+  <nav class="bottom"><span class="active">✦ Assistente</span><button id="remindersBtn">◷ Lembretes</button><button id="helpBtn">ⓘ Ajuda</button></nav>
+</div>
+<div id="settings" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2>Definições</h2><button id="closeSettings" class="icon-btn">✕</button></div><label for="apiEndpoint">Endereço do serviço de IA (opcional)</label><input id="apiEndpoint" type="url" placeholder="https://teu-servidor/assistant"><p>Para ativar respostas de IA generativa, precisamos de ligar um servidor seguro. Nunca coloques uma chave secreta da OpenAI nesta aplicação.</p><label class="toggle"><input id="speakToggle" type="checkbox" checked> Ler respostas em voz alta</label><button id="saveSettings" class="primary full">Guardar definições</button><small id="settingsStatus"></small></div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
