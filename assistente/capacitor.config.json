@@ -1,0 +1,8 @@
+{
+  "appId": "ao.appkota.ai",
+  "appName": "AppKota AI",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}
