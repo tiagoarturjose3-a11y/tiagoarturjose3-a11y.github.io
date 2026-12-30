@@ -73,11 +73,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .mini-player.visible{display:flex}.mini-art{width:43px;height:43px;flex:0 0 43px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#1a654d,#132b40 62%,#b59a65);font-size:20px;overflow:hidden}.mini-art img{width:100%;height:100%;object-fit:cover}.mini-meta{min-width:0;flex:1}.mini-meta strong,.mini-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini-meta strong{font-size:12px}.mini-meta small{font-size:10px;color:var(--muted);margin-top:4px}.mini-play{width:39px;height:39px;border:0;border-radius:50%;background:var(--green);color:#061a12;font-size:16px;font-weight:900}.mini-open{border:1px solid rgba(216,189,131,.2);background:rgba(255,255,255,.05);color:var(--gold);border-radius:10px;padding:9px;font-size:11px;font-weight:700}.mini-progress{height:3px;background:#263449;position:absolute;left:13px;right:13px;bottom:4px;border-radius:8px;overflow:hidden}.mini-progress span{display:block;width:0;height:100%;background:var(--green);transition:width .2s}
 @media(max-width:700px){.mini-player{bottom:83px;width:calc(100% - 22px);padding:9px 11px}.mini-art{width:39px;height:39px;flex-basis:39px}.mini-open{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* MENU PRINCIPAL APPKOTA */
+.menu-trigger{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(216,189,131,.28);border-radius:12px;padding:10px 13px;background:rgba(255,255,255,.055);color:var(--gold);font-weight:800}
+.menu-trigger .menu-lines{font-size:20px;line-height:1}
+.nav{gap:12px}.navlinks{margin-left:auto}
+.menu-shade{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.66);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.22s}
+.menu-shade.open{opacity:1;visibility:visible}
+.main-menu{position:fixed;z-index:1201;top:0;right:0;bottom:0;width:min(360px,88vw);padding:24px 20px calc(25px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#14253a,#070d18 70%);border-left:1px solid rgba(216,189,131,.25);box-shadow:-20px 0 60px #0008;transform:translateX(105%);transition:transform .25s ease;overflow-y:auto}
+.main-menu.open{transform:translateX(0)}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding:8px 0 22px;border-bottom:1px solid var(--border);margin-bottom:17px}
+.menu-brand{font-size:21px;font-weight:900}.menu-brand span{color:var(--green)}
+.menu-close{width:40px;height:40px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.06);color:white;font-size:22px}
+.menu-label{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;margin:20px 8px 9px}
+.menu-link{display:flex;align-items:center;gap:13px;width:100%;padding:13px 12px;margin:4px 0;border:1px solid transparent;border-radius:12px;background:transparent;color:#e9eef7;text-align:left;font-size:14px;font-weight:650}
+.menu-link:hover,.menu-link:focus-visible{background:rgba(216,189,131,.09);border-color:rgba(216,189,131,.2);color:var(--gold)}
+.menu-link .menu-ico{width:25px;text-align:center;font-size:18px}
+.menu-exit{margin-top:22px;color:#ff9b9b;border-color:rgba(255,120,120,.2);background:rgba(255,80,80,.06)}
+.menu-foot{color:var(--muted);font-size:11px;line-height:1.6;margin:24px 8px 0}
+body.menu-open{overflow:hidden}
+@media(max-width:700px){.navlinks{display:none}.menu-trigger{padding:9px 11px;font-size:12px}.menu-trigger .menu-lines{font-size:18px}}
 </style>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9054501476249657" crossorigin="anonymous"></script>
 </head><body>
-<header id="inicio"><nav class="nav"><a class="logo" href="#">App<span>Kota</span> Music 🎵</a><div class="navlinks"><a href="#catalogo">Músicas</a><a href="#favoritos">Favoritos</a><a href="anuncie.html">Anuncie</a></div></nav></header>
+<div class="menu-shade" id="menuShade" onclick="closeMainMenu()" aria-hidden="true"></div>
+<aside class="main-menu" id="mainMenu" aria-label="Menu principal" aria-hidden="true">
+ <div class="menu-head"><div class="menu-brand">App<span>Kota</span> Music 🎵</div><button class="menu-close" type="button" onclick="closeMainMenu()" aria-label="Fechar menu">×</button></div>
+ <div class="menu-label">NAVEGAÇÃO</div>
+ <a class="menu-link" href="#inicio" onclick="closeMainMenu()"><span class="menu-ico">⌂</span>Início</a>
+ <a class="menu-link" href="#catalogo" onclick="closeMainMenu()"><span class="menu-ico">⌕</span>Explorar músicas</a>
+ <a class="menu-link" href="#recentes" onclick="closeMainMenu()"><span class="menu-ico">◷</span>Ouvidas recentemente</a>
+ <a class="menu-link" href="#favoritos" onclick="closeMainMenu()"><span class="menu-ico">♡</span>Favoritos e minha lista</a>
+ <a class="menu-link" href="#radio" onclick="closeMainMenu()"><span class="menu-ico">♫</span>AppKota Radio</a>
+ <div class="menu-label">APPKOTA</div>
+ <button class="menu-link" type="button" onclick="installFromMenu()"><span class="menu-ico">↓</span>Instalar aplicação</button>
+ <a class="menu-link" href="anuncie.html" onclick="closeMainMenu()"><span class="menu-ico">✦</span>Anunciar / Parcerias</a>
+ <a class="menu-link" href="privacidade.html" onclick="closeMainMenu()"><span class="menu-ico">▣</span>Política de privacidade</a>
+ <button class="menu-link menu-exit" type="button" onclick="exitAppKota()"><span class="menu-ico">⇥</span>Sair da aplicação</button>
+ <div class="menu-foot">AppKota Music · A tua música, num só lugar.</div>
+</aside>
+<header id="inicio"><nav class="nav"><a class="logo" href="#">App<span>Kota</span> Music 🎵</a><div class="navlinks"><a href="#catalogo">Músicas</a><a href="#favoritos">Favoritos</a><a href="anuncie.html">Anuncie</a></div><button class="menu-trigger" type="button" onclick="openMainMenu()" aria-controls="mainMenu" aria-expanded="false"><span class="menu-lines">☰</span> MENU</button></nav></header>
 <section class="hero"><div class="hero-box"><div class="eyebrow">A TUA MÚSICA, DENTRO DO APPKOTA</div><h1>Descobre. Explora. <span>Ouve.</span></h1><p>Pesquisa música angolana e internacional e reproduz os ficheiros de áudio directamente no AppKota Music. Sem sair do site.</p><div class="searchbox"><input id="searchInput" type="search" placeholder="Pesquisar música, artista ou género..." oninput="renderMusic()"><button class="btn" onclick="renderMusic()">Pesquisar</button><button class="btn secondary" onclick="startSurpriseMix()">🎲 Mix surpresa</button></div><div class="mix-hint">Uma selecção aleatória de músicas disponíveis, sem repetir até terminar a mistura.</div><button id="installAppBtn" class="install-app-btn" type="button">⬇ Instalar AppKota Music</button><div id="installAppNote" class="install-note" aria-live="polite">Instala o AppKota no teu telemóvel para um acesso mais rápido.</div><div class="radio-box" id="radio"><strong>📻 AppKota Radio · 5 estações</strong><div class="radio-controls"><select id="radioStation" aria-label="Escolher estação AppKota"><option value="angola">🇦🇴 AppKota Angola</option><option value="afrobeat">🌍 AppKota Afrobeat</option><option value="love">❤️ AppKota Love</option><option value="rap">🎤 AppKota Rap</option><option value="dance">💃 AppKota Dance</option></select><button class="btn" onclick="startRadio()">▶ Ligar rádio</button><button class="btn secondary" onclick="stopRadio()">■ Desligar</button></div><small id="radioStatus">Cinco estações alimentadas pelos ficheiros de áudio disponíveis no armazenamento AppKota. Escolhe uma estação para começar.</small></div></div></section>
 <div class="ad-slot"><div class="ad-inner"><div><div class="ad-tag">Espaço para marcas parceiras</div><strong>A tua marca pode chegar a quem vive a música.</strong><p>Publicidade identificada, integrada com cuidado e sem interromper a reprodução.</p></div><a class="btn small" href="anuncie.html">Conhecer oportunidades</a></div></div>
 <main>
@@ -290,6 +326,25 @@ function toggleFavorite(index){const key=songKey(music[index]);let list=getSaved
 function togglePlaylist(index){const key=songKey(music[index]);let list=getSaved('appkota_playlist');if(list.includes(key)){list=list.filter(x=>x!==key);notify('Removida da tua lista')}else{list.push(key);notify('Adicionada à tua lista 🎵')}save('appkota_playlist',list);renderMusic()}
 function updateStats(){document.getElementById('favoriteCount').textContent=getSaved('appkota_favorites').length;document.getElementById('playlistCount').textContent=getSaved('appkota_playlist').length}
 document.getElementById('year').textContent=new Date().getFullYear();appkotaTrack('page_view');renderMusic();renderRecent();updateStats();
+
+/* Menu principal e saída da aplicação */
+function openMainMenu(){const menu=document.getElementById('mainMenu'),shade=document.getElementById('menuShade');menu.classList.add('open');shade.classList.add('open');document.body.classList.add('menu-open');menu.setAttribute('aria-hidden','false');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','true');}
+function closeMainMenu(){const menu=document.getElementById('mainMenu'),shade=document.getElementById('menuShade');menu.classList.remove('open');shade.classList.remove('open');document.body.classList.remove('menu-open');menu.setAttribute('aria-hidden','true');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false');}
+function installFromMenu(){closeMainMenu();document.getElementById('installAppBtn')?.click();document.getElementById('installAppNote')?.scrollIntoView({behavior:'smooth',block:'center'});}
+async function exitAppKota(){
+ closeMainMenu();
+ if(window.Capacitor?.isNativePlatform?.()){
+  try{
+   const nativeApp=await import('https://cdn.jsdelivr.net/npm/@capacitor/app@7.1.0/+esm');
+   await nativeApp.App.exitApp();
+   return;
+  }catch(error){console.warn('Saída nativa indisponível:',error);}
+  notify('Para sair, utiliza o botão Voltar do Android.');
+  return;
+ }
+ notify('Para sair do AppKota, fecha este separador ou a janela do navegador.');
+}
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMainMenu();});
 
 /* AppKota PWA: instalação e actualizações */
 let appkotaInstallPrompt=null;
