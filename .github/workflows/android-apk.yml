@@ -9,6 +9,7 @@ on:
       - 'icons/**'
       - 'capacitor.config.json'
       - 'package.json'
+      - '.github/workflows/**'
       - '.github/workflows/android-apk.yml'
 jobs:
   build:
