@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\n\nSitemap: https://tiagoarturjose3-a11y.github.io/sitemap.xml\n
