@@ -2,7 +2,7 @@
  * TA Global Digital — captura de pedidos de orçamento.
  * Configure SPREADSHEET_ID antes de publicar.
  */
-const SPREADSHEET_ID = "COLOQUE_AQUI_O_ID_DA_GOOGLE_SHEET";
+const SPREADSHEET_ID = "1Xb1lkxEY0IEr7H_VIX9h3jyKCNUQ_UXeTRHf3LXLy2k";
 const NOTIFICATION_EMAIL = "tiagoarturjose3@gmail.com";
 const SHEET_NAME = "Pedidos";
 
