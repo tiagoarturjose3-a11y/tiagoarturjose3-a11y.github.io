@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#07111f">
+<title>Administração | AppKota Music</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:rgba(255,255,255,.09);--text:#f4f7fb;--muted:#9aabc0;--green:#20df91;--gold:#d8bd83;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,rgba(32,223,145,.12),transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input{font:inherit}.wrap{max-width:1180px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.brand{font-size:20px;font-weight:850;letter-spacing:-.5px}.brand span{color:var(--green)}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,rgba(18,34,54,.96),rgba(10,20,34,.98));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 45px #0003}.login{max-width:440px;margin:9vh auto}.login h1{font-size:27px;margin:8px 0}.login p{color:var(--muted);font-size:13px}.field{display:grid;gap:7px;margin:16px 0}.field label{font-size:12px;color:var(--muted)}input{width:100%;border:1px solid var(--line);border-radius:11px;background:#081321;color:white;padding:13px;outline:none}input:focus{border-color:var(--green)}.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--green);color:#061a12;font-weight:850;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text)}.full{width:100%}.error{color:var(--red);font-size:13px;min-height:20px;margin-top:9px}.hidden{display:none!important}.headrow{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.headrow h1{font-size:clamp(25px,4vw,35px);margin:5px 0}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.range{display:flex;gap:5px;background:#081321;border:1px solid var(--line);border-radius:12px;padding:4px}.range button{border:0;border-radius:8px;padding:8px 11px;background:transparent;color:var(--muted);cursor:pointer}.range button.active{background:var(--panel2);color:var(--green)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0}.metric{background:linear-gradient(145deg,#13263b,#0b1727);border:1px solid var(--line);border-radius:16px;padding:17px}.metric small{color:var(--muted);display:block}.metric strong{display:block;font-size:29px;letter-spacing:-1px;margin:7px 0 2px;color:var(--green);font-variant-numeric:tabular-nums}.metric em{font-style:normal;font-size:11px;color:var(--muted)}.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.section-title{font-size:16px;margin:0 0 15px}.bars{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:95px 1fr 35px;gap:10px;align-items:center;font-size:12px}.track{height:10px;border-radius:20px;background:#203047;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#18bb7b,var(--green));min-width:2px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.table td:last-child,.table th:last-child{text-align:right}.empty{color:var(--muted);padding:20px 0;font-size:13px}.footnote{font-size:12px;color:var(--muted);margin-top:17px}.status{font-size:12px;color:var(--muted)}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}}@media(max-width:480px){.wrap{padding:17px 12px 40px}.panel{padding:17px}.grid{gap:9px}.metric{padding:13px}.metric strong{font-size:24px}.barrow{grid-template-columns:76px 1fr 25px}.table{font-size:12px}.table th,.table td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <header class="top"><div class="brand">AppKota <span>Music</span> <span style="color:#fff;font-size:12px;font-weight:600">/ ADMIN</span></div><a class="btn ghost" href="/" style="text-decoration:none">← Voltar ao site</a></header>
+ <section id="loginView" class="panel login">
+  <div class="eyebrow">Área reservada</div><h1>Painel administrativo</h1>
+  <p>Acesso exclusivo ao administrador autorizado do AppKota Music.</p>
+  <form id="loginForm">
+   <div class="field"><label for="email">Email de administrador</label><input id="email" type="email" autocomplete="username" value="tiagoarturjose3@gmail.com" required></div>
+   <div class="field"><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required></div>
+   <button class="btn full" id="loginButton" type="submit">Entrar no painel</button>
+   <div class="error" id="loginError" role="alert"></div>
+  </form>
+  <p class="footnote">Não existe registo público. A autorização também é validada pelas políticas de segurança da base de dados.</p>
+ </section>
+ <section id="dashboard" class="hidden">
+  <div class="headrow"><div><div class="eyebrow">Visão geral</div><h1>Centro de controlo</h1><div class="status" id="signedInAs">Sessão autenticada</div></div>
+   <div class="controls"><div class="range" aria-label="Período"><button data-days="7">7 dias</button><button data-days="30" class="active">30 dias</button><button data-days="90">90 dias</button></div><button class="btn ghost" id="refreshBtn">↻ Actualizar</button><button class="btn ghost" id="logoutBtn">Sair</button></div>
+  </div>
+  <div class="grid">
+   <article class="metric"><small>Visualizações</small><strong id="views">—</strong><em>Eventos page_view</em></article>
+   <article class="metric"><small>Reproduções registadas</small><strong id="plays">—</strong><em>Eventos music_play</em></article>
+   <article class="metric"><small>Sessões identificadas</small><strong id="sessions">—</strong><em>IDs de sessão distintos</em></article>
+   <article class="metric"><small>Actividade hoje</small><strong id="today">—</strong><em>Visualizações + reproduções</em></article>
+  </div>
+  <div class="columns">
+   <section class="panel"><h2 class="section-title">Actividade por dia</h2><div id="dailyChart" class="bars"><div class="empty">A carregar dados…</div></div></section>
+   <section class="panel"><h2 class="section-title">Resumo do período</h2><div id="summary" class="bars"></div><p class="footnote">Os números representam eventos recebidos pela base de dados AppKota. Não são estimativas do Google Analytics.</p></section>
+  </div>
+  <div class="columns" style="margin-top:14px">
+   <section class="panel"><h2 class="section-title">Páginas mais visitadas</h2><div id="pages"></div></section>
+   <section class="panel"><h2 class="section-title">Músicas mais reproduzidas</h2><div id="songs"></div></section>
+  </div>
+  <section class="panel" style="margin-top:14px"><div class="headrow"><h2 class="section-title" style="margin:0">Eventos recentes</h2><span class="muted" id="lastUpdated">—</span></div><div style="overflow-x:auto"><table class="table"><thead><tr><th>Data/hora</th><th>Evento</th><th>Detalhe</th></tr></thead><tbody id="recentRows"></tbody></table></div></section>
+  <p class="footnote">Privacidade: este painel não mostra endereços IP nem dados pessoais dos visitantes. O acesso aos registos é protegido por autenticação e Row Level Security.</p>
+ </section>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://hanbwoqixqjtqqghkykb.supabase.co';
+const SUPABASE_KEY='sb_publishable_vn4RQoFKw8bJH6sghvrBww_J3AXY0tL';
+const ADMIN_EMAIL='tiagoarturjose3@gmail.com';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let days=30;
+const fmt=n=>new Intl.NumberFormat('pt-PT').format(n);
+const dateFmt=s=>new Date(s).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showLogin(message=''){ $('loginView').classList.remove('hidden');$('dashboard').classList.add('hidden');$('loginError').textContent=message; }
+function showDashboard(email){$('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedInAs').textContent='Sessão iniciada como '+email;}
+async function verifySession(){
+ const {data:{user},error}=await supabase.auth.getUser();
+ if(error||!user){showLogin();return}
+ if((user.email||'').toLowerCase()!==ADMIN_EMAIL){await supabase.auth.signOut();showLogin('Esta conta não está autorizada a administrar o AppKota.');return}
+ showDashboard(user.email);await loadData();
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=$('loginButton');button.disabled=true;button.textContent='A autenticar…';$('loginError').textContent='';
+ const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+ if(email!==ADMIN_EMAIL){$('loginError').textContent='Email não autorizado.';button.disabled=false;button.textContent='Entrar no painel';return}
+ const {data,error}=await supabase.auth.signInWithPassword({email,password});
+ button.disabled=false;button.textContent='Entrar no painel';
+ if(error){$('loginError').textContent='Não foi possível iniciar sessão. Confirma o email e a palavra-passe.';return}
+ if((data.user?.email||'').toLowerCase()!==ADMIN_EMAIL){await supabase.auth.signOut();showLogin('Conta sem autorização administrativa.');return}
+ showDashboard(data.user.email);await loadData();
+});
+$('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin('Sessão terminada.');});
+$('refreshBtn').addEventListener('click',loadData);
+document.querySelectorAll('[data-days]').forEach(b=>b.addEventListener('click',()=>{days=Number(b.dataset.days);document.querySelectorAll('[data-days]').forEach(x=>x.classList.toggle('active',x===b));loadData();}));
+async function loadData(){
+ $('refreshBtn').disabled=true;$('lastUpdated').textContent='A actualizar…';
+ const since=new Date(Date.now()-days*86400000).toISOString();
+ const {data,error}=await supabase.from('appkota_analytics_events').select('event_name,page_path,item_title,session_id,created_at').gte('created_at',since).order('created_at',{ascending:false}).limit(5000);
+ $('refreshBtn').disabled=false;
+ if(error){$('lastUpdated').textContent='Falha ao carregar';$('dailyChart').innerHTML='<div class="empty">Sem acesso aos dados. Verifica a sessão ou as permissões da base de dados.</div>';return}
+ const rows=data||[],views=rows.filter(x=>x.event_name==='page_view'),plays=rows.filter(x=>x.event_name==='music_play');
+ $('views').textContent=fmt(views.length);$('plays').textContent=fmt(plays.length);$('sessions').textContent=fmt(new Set(rows.map(x=>x.session_id).filter(Boolean)).size);
+ const todayKey=new Date().toLocaleDateString('en-CA');$('today').textContent=fmt(rows.filter(x=>new Date(x.created_at).toLocaleDateString('en-CA')===todayKey).length);
+ const dayMap={};for(let i=days-1;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10);dayMap[key]=0;}
+ rows.forEach(x=>{const key=new Date(x.created_at).toISOString().slice(0,10);if(key in dayMap)dayMap[key]++;});
+ const entries=Object.entries(dayMap),max=Math.max(1,...entries.map(x=>x[1]));
+ $('dailyChart').innerHTML=entries.map(([d,n])=>'<div class="barrow"><span>'+new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'2-digit',month:'short'})+'</span><div class="track"><div class="fill" style="width:'+(n/max*100)+'%"></div></div><b>'+n+'</b></div>').join('');
+ const ratio=rows.length?Math.round(plays.length/rows.length*100):0;
+ $('summary').innerHTML='<div class="barrow" style="grid-template-columns:1fr auto"><span>Eventos totais</span><b>'+fmt(rows.length)+'</b></div><div class="barrow" style="grid-template-columns:1fr auto"><span>Percentagem de reproduções</span><b>'+ratio+'%</b></div><div class="barrow" style="grid-template-columns:1fr auto"><span>Período analisado</span><b>'+days+' dias</b></div><div class="barrow" style="grid-template-columns:1fr auto"><span>Registos carregados</span><b>'+fmt(rows.length)+'</b></div>';
+ function topList(list,key){const map={};list.forEach(x=>{const v=(x[key]||'').trim()||'(não identificado)';map[v]=(map[v]||0)+1});const sorted=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,7);if(!sorted.length)return '<div class="empty">Ainda não existem registos neste período.</div>';const m=sorted[0][1];return '<div class="bars">'+sorted.map(([name,n])=>'<div class="barrow" style="grid-template-columns:minmax(0,1fr) 35px"><span title="'+esc(name)+'" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(name)+'</span><b>'+n+'</b></div><div class="track" style="margin-top:-8px"><div class="fill" style="width:'+(n/m*100)+'%"></div></div>').join('')+'</div>'}
+ $('pages').innerHTML=topList(views,'page_path');$('songs').innerHTML=topList(plays,'item_title');
+ $('recentRows').innerHTML=rows.slice(0,20).map(x=>'<tr><td>'+dateFmt(x.created_at)+'</td><td>'+ (x.event_name==='music_play'?'Reprodução':'Visita')+'</td><td>'+esc(x.item_title||x.page_path||'—')+'</td></tr>').join('')||'<tr><td colspan="3" class="empty">Sem eventos neste período.</td></tr>';
+ $('lastUpdated').textContent='Actualizado '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+}
+verifySession();
+</script>
+</body>
+</html>
