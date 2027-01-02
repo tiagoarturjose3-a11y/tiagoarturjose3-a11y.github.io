@@ -6,6 +6,19 @@ const SPREADSHEET_ID = "1Xb1lkxEY0IEr7H_VIX9h3jyKCNUQ_UXeTRHf3LXLy2k";
 const NOTIFICATION_EMAIL = "tiagoarturjose3@gmail.com";
 const SHEET_NAME = "Pedidos";
 
+function doGet() {
+  try {
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const sh = ss.getSheetByName(SHEET_NAME);
+    return ContentService.createTextOutput(
+      "TA Global Digital backend: ONLINE\\nSpreadsheet: ACCESSIBLE\\nPedidos sheet: " + (sh ? "EXISTS" : "NOT CREATED YET")
+    ).setMimeType(ContentService.MimeType.TEXT);
+  } catch (err) {
+    console.error(err);
+    return ContentService.createTextOutput("BACKEND ERROR: " + String(err)).setMimeType(ContentService.MimeType.TEXT);
+  }
+}
+
 function doPost(e) {
   try {
     const p = (e && e.parameter) ? e.parameter : {};
